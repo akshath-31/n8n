@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: n8n
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build:deploy
+    startCommand: pnpm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
